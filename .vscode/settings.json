@@ -1,0 +1,13 @@
+{
+    "C_Cpp.errorSquiggles": "disabled",
+    "files.associations": {
+        "vector": "cpp",
+        "iostream": "cpp",
+        "stack": "cpp",
+        "map": "cpp",
+        "xutility": "cpp",
+        "unordered_map": "cpp",
+        "xstring": "cpp",
+        "bit": "cpp"
+    }
+}
