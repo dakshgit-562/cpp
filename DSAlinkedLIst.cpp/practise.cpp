@@ -322,3 +322,7 @@ int main() {
 
     return 0;
 }
+
+//deletion fromm circular linked list
+
+node*deletecircular(node*)
