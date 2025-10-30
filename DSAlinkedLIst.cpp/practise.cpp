@@ -263,6 +263,69 @@
 // }
 
 //find the circular exist in LInked list
+
+// #include <iostream>
+// using namespace std;
+
+// class node {
+// public:
+//     int data;
+//     node* next;
+
+//     node(int val) {
+//         data = val;
+//         next = NULL;
+//     }
+// };
+
+// // Function to check if a linked list is circular
+// bool circularList(node* head) {
+//     if (head == NULL || head->next == NULL)
+//         return false; // empty or single-node (non-circular)
+
+//     node* curr = head->next;
+//     while (curr != NULL && curr != head) {
+//         curr = curr->next;
+//     }
+
+//     return (curr == head);
+// }
+
+// // Function to print linked list (handles circular safely)
+// void printLL(node* head) {
+//     if (head == NULL) {
+//         cout << "List is empty" << endl;
+//         return;
+//     }
+
+//     node* temp = head;
+//     do {
+//         cout << temp->data << " ";
+//         temp = temp->next;
+//     } while (temp != NULL && temp != head); // stop if list ends or becomes circular
+//     cout << endl;
+// }
+
+// int main() {
+//     // Create a normal (non-circular) linked list
+//     node* head = new node(1);
+//     head->next = new node(2);
+//     head->next->next = new node(3);
+
+//     printLL(head);
+
+//     cout << "Is Circular: " << (circularList(head) ? "Yes" : "No") << endl;
+
+//     // Make it circular
+//     head->next->next->next = head;
+
+//     cout << "Is Circular After Linking Back: " << (circularList(head) ? "Yes" : "No") << endl;
+
+//     return 0;
+// }
+
+//deletion fromm circular linked list
+
 #include <iostream>
 using namespace std;
 
@@ -277,52 +340,78 @@ public:
     }
 };
 
-// Function to check if a linked list is circular
-bool circularList(node* head) {
-    if (head == NULL || head->next == NULL)
-        return false; // empty or single-node (non-circular)
+// Insert a node at the end of circular linked list
+node* insertEnd(node* last, int val) {
+    node* newNode = new node(val);
 
-    node* curr = head->next;
-    while (curr != NULL && curr != head) {
-        curr = curr->next;
+    if (last == NULL) {
+        newNode->next = newNode; // Point to itself
+        return newNode;
     }
 
-    return (curr == head);
+    newNode->next = last->next; // Point new node to head
+    last->next = newNode;       // Link last node to new node
+    last = newNode;             // New node becomes the last
+    return last;
 }
 
-// Function to print linked list (handles circular safely)
-void printLL(node* head) {
-    if (head == NULL) {
-        cout << "List is empty" << endl;
+// Delete first node (head) of circular linked list
+node* deletecircular(node* last) {
+    if (last == NULL) {
+        cout << "List is empty!" << endl;
+        return NULL;
+    }
+
+    node* head = last->next;
+
+    // Only one node
+    if (head == last) {
+        delete head;
+        last = NULL;
+    } 
+    // More than one node
+    else {
+        last->next = head->next; // Bypass the first node
+        delete head;
+    }
+
+    return last;
+}
+
+// Display the circular linked list
+void display(node* last) {
+    if (last == NULL) {
+        cout << "List is empty!" << endl;
         return;
     }
 
-    node* temp = head;
+    node* temp = last->next; // Start from head
     do {
         cout << temp->data << " ";
         temp = temp->next;
-    } while (temp != NULL && temp != head); // stop if list ends or becomes circular
+    } while (temp != last->next);
     cout << endl;
 }
 
+// Driver code
 int main() {
-    // Create a normal (non-circular) linked list
-    node* head = new node(1);
-    head->next = new node(2);
-    head->next->next = new node(3);
+    node* last = NULL;
 
-    printLL(head);
+    last = insertEnd(last, 10);
+    last = insertEnd(last, 20);
+    last = insertEnd(last, 30);
+    last = insertEnd(last, 40);
 
-    cout << "Is Circular: " << (circularList(head) ? "Yes" : "No") << endl;
+    cout << "Original circular list: ";
+    display(last);
 
-    // Make it circular
-    head->next->next->next = head;
+    last = deletecircular(last);
+    cout << "After deleting first node: ";
+    display(last);
 
-    cout << "Is Circular After Linking Back: " << (circularList(head) ? "Yes" : "No") << endl;
+    last = deletecircular(last);
+    cout << "After deleting first node again: ";
+    display(last);
 
     return 0;
 }
-
-//deletion fromm circular linked list
-
-node*deletecircular(node*)
